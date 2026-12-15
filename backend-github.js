@@ -129,6 +129,7 @@ const B = {
 function setup() {
   $("setup").hidden = false;
   $("main").hidden = true;
+  $("track").hidden = true;
   const repo = store.repo || "";
   $("reponame").textContent = repo.split("/")[1] || "bitlis-borsa-bulut";
   $("repobox").hidden = !!repo;
