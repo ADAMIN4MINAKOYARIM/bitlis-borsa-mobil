@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitlis Borsa</title>
+<link rel="stylesheet" href="bitlis.css">
+<meta name="theme-color" content="#0a090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon192.png">
+<link rel="apple-touch-icon" href="icon192.png">
+</head>
+<body class="popup">
+  <header>
+    <div class="avatar"><img src="icon128.png" alt=""></div>
+    <div class="brand"><b>Bitlis Borsa</b><span><i class="live-dot stale" id="live-dot"></i><em id="status" style="font-style:normal">Fiyat alarmı</em></span></div>
+    <div class="tools">
+      <button class="icon-btn" id="testpc" style="display:none" title="Deneme bildirimi göster" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </button>
+      <button class="icon-btn" id="refresh" title="Şimdi yenile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="scene-band">
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 40 352 196' preserveAspectRatio='xMidYMid slice' class='scene' aria-hidden='true'>
+<defs>
+<linearGradient id='g-shaft' x1='0' x2='1' y1='0' y2='0'>
+  <stop offset='0' stop-color='#fff1c4'/><stop offset='.35' stop-color='#e9c46a'/><stop offset='.7' stop-color='#b8862f'/><stop offset='1' stop-color='#6b4a14'/>
+</linearGradient>
+<linearGradient id='g-cap' x1='0' x2='1'>
+  <stop offset='0' stop-color='#fff4cf'/><stop offset='.5' stop-color='#d9ab4c'/><stop offset='1' stop-color='#7a5418'/>
+</linearGradient>
+<linearGradient id='g-band' x1='0' x2='1'>
+  <stop offset='0' stop-color='#fff8dc'/><stop offset='1' stop-color='#9c7024'/>
+</linearGradient>
+<radialGradient id='g-sun' cx='.56' cy='.42' r='.5'>
+  <stop offset='0' stop-color='#f7d98b' stop-opacity='.55'/><stop offset='.5' stop-color='#d4a64a' stop-opacity='.16'/><stop offset='1' stop-color='#d4a64a' stop-opacity='0'/>
+</radialGradient>
+<linearGradient id='g-mount-far' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6f5426' stop-opacity='.55'/><stop offset='1' stop-color='#2a1e0c' stop-opacity='.2'/></linearGradient>
+<linearGradient id='g-mount-near' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4a3615'/><stop offset='1' stop-color='#120d06'/></linearGradient>
+<linearGradient id='g-rock' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8a6526'/><stop offset='1' stop-color='#1a1208'/></linearGradient>
+<linearGradient id='g-shine' x1='0' x2='1'><stop offset='0' stop-color='#fff' stop-opacity='0'/><stop offset='.5' stop-color='#fff' stop-opacity='.75'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>
+<clipPath id='clip-min'><g><path class='shaft' d='M112.5 206 L127.5 206 L126 159 L114 159 Z'/><rect class='band' x='112' y='175.45' width='16' height='2.2' rx='1'/><rect class='band' x='112' y='188.14' width='16' height='2.2' rx='1'/><rect class='win' x='118.4' y='173' width='3.2' height='7' rx='1.6'/><rect class='win' x='118.4' y='182.5' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M114 159 L126 159 L132 154 L108 154 Z'/><rect class='rail' x='108' y='149' width='24' height='5' rx='1.2'/><rect class='shaft' x='114.5' y='134' width='11' height='15'/><rect class='band' x='113.5' y='134' width='13' height='3' rx='1'/><rect class='win' x='118.7' y='141' width='2.6' height='6' rx='1.3'/><path class='cap' d='M113.5 134 L120 112 L126.5 134 Z'/><line class='finial' x1='120' y1='112' x2='120' y2='103'/><circle class='finial-dot' cx='120' cy='106' r='1.6'/><path class='shaft' d='M150 206 L166 206 L164.5 141 L151.5 141 Z'/><rect class='band' x='149.5' y='163.75' width='17' height='2.2' rx='1'/><rect class='band' x='149.5' y='181.3' width='17' height='2.2' rx='1'/><rect class='win' x='156.4' y='155' width='3.2' height='7' rx='1.6'/><rect class='win' x='156.4' y='173.5' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M151.5 141 L164.5 141 L170.5 136 L145.5 136 Z'/><rect class='rail' x='145.5' y='131' width='25' height='5' rx='1.2'/><rect class='shaft' x='152' y='110' width='12' height='21'/><rect class='band' x='151' y='110' width='14' height='3' rx='1'/><rect class='win' x='156.7' y='117' width='2.6' height='6' rx='1.3'/><path class='cap' d='M151 110 L158 88 L165 110 Z'/><line class='finial' x1='158' y1='88' x2='158' y2='79'/><circle class='finial-dot' cx='158' cy='82' r='1.6'/><path class='shaft' d='M189.5 206 L206.5 206 L205 124 L191 124 Z'/><rect class='band' x='189' y='152.7' width='18' height='2.2' rx='1'/><rect class='band' x='189' y='174.84' width='18' height='2.2' rx='1'/><rect class='win' x='196.4' y='138' width='3.2' height='7' rx='1.6'/><rect class='win' x='196.4' y='165' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M191 124 L205 124 L211 119 L185 119 Z'/><rect class='rail' x='185' y='114' width='26' height='5' rx='1.2'/><rect class='shaft' x='191.5' y='86' width='13' height='28'/><rect class='band' x='190.5' y='86' width='15' height='3' rx='1'/><rect class='win' x='196.7' y='93' width='2.6' height='6' rx='1.3'/><rect class='shaft' x='193' y='72' width='10' height='14'/><rect class='band' x='190.5' y='72' width='15' height='3' rx='1'/><path class='cap' d='M192 72 Q198 58 204 72 Z'/><line class='finial' x1='198' y1='62' x2='198' y2='53'/><circle class='finial-dot' cx='198' cy='56' r='1.6'/><path class='shaft' d='M230 206 L246 206 L244.5 130 L231.5 130 Z'/><rect class='band' x='229.5' y='156.6' width='17' height='2.2' rx='1'/><rect class='band' x='229.5' y='177.12' width='17' height='2.2' rx='1'/><rect class='win' x='236.4' y='144' width='3.2' height='7' rx='1.6'/><rect class='win' x='236.4' y='168' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M231.5 130 L244.5 130 L250.5 125 L225.5 125 Z'/><rect class='rail' x='225.5' y='120' width='25' height='5' rx='1.2'/><rect class='shaft' x='232' y='98' width='12' height='22'/><rect class='band' x='231' y='98' width='14' height='3' rx='1'/><rect class='win' x='236.7' y='105' width='2.6' height='6' rx='1.3'/><path class='cap' d='M232 98 L229 89 L247 89 L244 98 Z'/><path class='cap' d='M232 89 Q238 78 244 89 Z'/><line class='finial' x1='238' y1='84' x2='238' y2='75'/><circle class='finial-dot' cx='238' cy='78' r='1.6'/><path class='shaft' d='M268.5 206 L283.5 206 L282 142 L270 142 Z'/><rect class='band' x='268' y='164.4' width='16' height='2.2' rx='1'/><rect class='band' x='268' y='181.68' width='16' height='2.2' rx='1'/><rect class='win' x='274.4' y='156' width='3.2' height='7' rx='1.6'/><rect class='win' x='274.4' y='174' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M270 142 L282 142 L288 137 L264 137 Z'/><rect class='rail' x='264' y='132' width='24' height='5' rx='1.2'/><rect class='shaft' x='270.5' y='114' width='11' height='18'/><rect class='band' x='269.5' y='114' width='13' height='3' rx='1'/><rect class='win' x='274.7' y='121' width='2.6' height='6' rx='1.3'/><path class='cap' d='M269.5 114 C269.5 102 282.5 102 282.5 114 Z'/><line class='finial' x1='276' y1='100' x2='276' y2='91'/><circle class='finial-dot' cx='276' cy='94' r='1.6'/></g></clipPath>
+<style>.shaft{fill:url(#g-shaft)}.cap{fill:url(#g-cap)}.band,.rail{fill:url(#g-band)}.bracket{fill:#c39338}.win{fill:#2a1c08;opacity:.75}.finial{stroke:#f7e3a3;stroke-width:1.4;stroke-linecap:round}.finial-dot{fill:#fff1c4}</style>
+</defs>
+<rect width='352' height='250' fill='url(#g-sun)' class='sun'/>
+<g class='stars' fill='#f7e3a3'>
+  <circle cx='34' cy='26' r='.9'/><circle cx='72' cy='14' r='.7'/><circle cx='318' cy='22' r='1'/><circle cx='292' cy='48' r='.7'/><circle cx='18' cy='70' r='.6'/><circle cx='336' cy='80' r='.8'/><circle cx='100' cy='40' r='.6'/><circle cx='250' cy='12' r='.7'/>
+</g>
+<path d='M0 150 L40 112 L78 128 L118 92 L150 118 L186 100 L232 122 L270 96 L310 120 L352 104 L352 250 L0 250 Z' fill='url(#g-mount-far)'/>
+<path d='M0 178 L30 150 L64 166 L96 140 L130 172 L352 168 L352 250 L0 250 Z' fill='url(#g-mount-near)' opacity='.9'/>
+<g class='minarets'><path class='shaft' d='M112.5 206 L127.5 206 L126 159 L114 159 Z'/><rect class='band' x='112' y='175.45' width='16' height='2.2' rx='1'/><rect class='band' x='112' y='188.14' width='16' height='2.2' rx='1'/><rect class='win' x='118.4' y='173' width='3.2' height='7' rx='1.6'/><rect class='win' x='118.4' y='182.5' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M114 159 L126 159 L132 154 L108 154 Z'/><rect class='rail' x='108' y='149' width='24' height='5' rx='1.2'/><rect class='shaft' x='114.5' y='134' width='11' height='15'/><rect class='band' x='113.5' y='134' width='13' height='3' rx='1'/><rect class='win' x='118.7' y='141' width='2.6' height='6' rx='1.3'/><path class='cap' d='M113.5 134 L120 112 L126.5 134 Z'/><line class='finial' x1='120' y1='112' x2='120' y2='103'/><circle class='finial-dot' cx='120' cy='106' r='1.6'/><path class='shaft' d='M150 206 L166 206 L164.5 141 L151.5 141 Z'/><rect class='band' x='149.5' y='163.75' width='17' height='2.2' rx='1'/><rect class='band' x='149.5' y='181.3' width='17' height='2.2' rx='1'/><rect class='win' x='156.4' y='155' width='3.2' height='7' rx='1.6'/><rect class='win' x='156.4' y='173.5' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M151.5 141 L164.5 141 L170.5 136 L145.5 136 Z'/><rect class='rail' x='145.5' y='131' width='25' height='5' rx='1.2'/><rect class='shaft' x='152' y='110' width='12' height='21'/><rect class='band' x='151' y='110' width='14' height='3' rx='1'/><rect class='win' x='156.7' y='117' width='2.6' height='6' rx='1.3'/><path class='cap' d='M151 110 L158 88 L165 110 Z'/><line class='finial' x1='158' y1='88' x2='158' y2='79'/><circle class='finial-dot' cx='158' cy='82' r='1.6'/><path class='shaft' d='M189.5 206 L206.5 206 L205 124 L191 124 Z'/><rect class='band' x='189' y='152.7' width='18' height='2.2' rx='1'/><rect class='band' x='189' y='174.84' width='18' height='2.2' rx='1'/><rect class='win' x='196.4' y='138' width='3.2' height='7' rx='1.6'/><rect class='win' x='196.4' y='165' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M191 124 L205 124 L211 119 L185 119 Z'/><rect class='rail' x='185' y='114' width='26' height='5' rx='1.2'/><rect class='shaft' x='191.5' y='86' width='13' height='28'/><rect class='band' x='190.5' y='86' width='15' height='3' rx='1'/><rect class='win' x='196.7' y='93' width='2.6' height='6' rx='1.3'/><rect class='shaft' x='193' y='72' width='10' height='14'/><rect class='band' x='190.5' y='72' width='15' height='3' rx='1'/><path class='cap' d='M192 72 Q198 58 204 72 Z'/><line class='finial' x1='198' y1='62' x2='198' y2='53'/><circle class='finial-dot' cx='198' cy='56' r='1.6'/><path class='shaft' d='M230 206 L246 206 L244.5 130 L231.5 130 Z'/><rect class='band' x='229.5' y='156.6' width='17' height='2.2' rx='1'/><rect class='band' x='229.5' y='177.12' width='17' height='2.2' rx='1'/><rect class='win' x='236.4' y='144' width='3.2' height='7' rx='1.6'/><rect class='win' x='236.4' y='168' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M231.5 130 L244.5 130 L250.5 125 L225.5 125 Z'/><rect class='rail' x='225.5' y='120' width='25' height='5' rx='1.2'/><rect class='shaft' x='232' y='98' width='12' height='22'/><rect class='band' x='231' y='98' width='14' height='3' rx='1'/><rect class='win' x='236.7' y='105' width='2.6' height='6' rx='1.3'/><path class='cap' d='M232 98 L229 89 L247 89 L244 98 Z'/><path class='cap' d='M232 89 Q238 78 244 89 Z'/><line class='finial' x1='238' y1='84' x2='238' y2='75'/><circle class='finial-dot' cx='238' cy='78' r='1.6'/><path class='shaft' d='M268.5 206 L283.5 206 L282 142 L270 142 Z'/><rect class='band' x='268' y='164.4' width='16' height='2.2' rx='1'/><rect class='band' x='268' y='181.68' width='16' height='2.2' rx='1'/><rect class='win' x='274.4' y='156' width='3.2' height='7' rx='1.6'/><rect class='win' x='274.4' y='174' width='3.2' height='7' rx='1.6'/><path class='bracket' d='M270 142 L282 142 L288 137 L264 137 Z'/><rect class='rail' x='264' y='132' width='24' height='5' rx='1.2'/><rect class='shaft' x='270.5' y='114' width='11' height='18'/><rect class='band' x='269.5' y='114' width='13' height='3' rx='1'/><rect class='win' x='274.7' y='121' width='2.6' height='6' rx='1.3'/><path class='cap' d='M269.5 114 C269.5 102 282.5 102 282.5 114 Z'/><line class='finial' x1='276' y1='100' x2='276' y2='91'/><circle class='finial-dot' cx='276' cy='94' r='1.6'/></g>
+<rect class='shine' x='-60' y='40' width='46' height='190' fill='url(#g-shine)' clip-path='url(#clip-min)' transform='skewX(-18)'/>
+<path d='M92 206 L100 200 L108 204 L118 198 L130 203 L144 197 L160 202 L176 196 L196 201 L214 195 L232 201 L250 196 L268 202 L286 197 L300 203 L312 199 L322 206 L330 250 L84 250 Z' fill='url(#g-rock)'/>
+<g fill='#2a1c08' opacity='.6'><rect x='140' y='214' width='4' height='7' rx='2'/><rect x='196' y='212' width='4' height='7' rx='2'/><rect x='252' y='214' width='4' height='7' rx='2'/></g>
+<g class='dust' fill='#f7e3a3'>
+  <circle cx='110' cy='190' r='1.1'/><circle cx='180' cy='170' r='.8'/><circle cx='230' cy='186' r='1'/><circle cx='290' cy='176' r='.7'/><circle cx='150' cy='150' r='.6'/><circle cx='262' cy='140' r='.8'/>
+</g>
+</svg>
+  </div>
+
+    <section class="glass" id="setup" hidden>
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <b>Bağlan</b>
+      <span>bir kerelik</span>
+    </div>
+    <ol class="steps">
+      <li><a id="tokenlink" target="_blank" rel="noopener">GitHub'da anahtar oluştur</a> sayfasını aç.</li>
+      <li><b>Repository access</b>: "Only select repositories" → <b id="reponame">bitlis-borsa-bulut</b>.</li>
+      <li><b>Permissions → Contents</b>: "Read and write". Oluştur, anahtarı kopyala.</li>
+      <li>Aşağıya yapıştır. Anahtar yalnızca bu telefonda saklanır.</li>
+    </ol>
+    <div class="field"><label for="token">GitHub anahtarı</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+    <div class="field" id="repobox" hidden><label for="repo">Depo</label><input id="repo" placeholder="kullanici/bitlis-borsa-bulut"></div>
+    <button class="go" id="connect">Bağlan</button>
+    <div class="note" id="setupnote"></div>
+  </section>
+
+
+  <section class="glass" id="main">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+      <b>Yeni hedef</b>
+      <span>söyle ya da yaz</span>
+    </div>
+    <div class="cmd">
+      <input id="cmd" placeholder="bitcoin 40 bin altına…" autocomplete="off" spellcheck="false" enterkeyhint="send">
+      <button class="mic" id="mic" title="Sesle söyle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+      </button>
+      <button class="send" id="send" title="Alarm kur">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="preview" id="preview"></div>
+    <div class="chips" id="chips"><button>bitcoin 40 bin altına</button><button>ethereum 3 bin üstüne</button><button>thyao 350 üstüne</button><button>aapl 250</button></div>
+  </section>
+
+  <section class="glass" style="animation-delay:.1s">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      <b>Takip</b>
+      <span id="count"></span>
+    </div>
+    <div id="alarms"><div class="empty">Yükleniyor…</div></div>
+  </section>
+
+    <section class="glass" id="settings" hidden style="animation-delay:.2s">
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+      <b>Bu telefon</b>
+      <span id="conn"></span>
+    </div>
+    <ol class="steps">
+      <li>Bildirimler <b>ntfy</b> uygulamasından gelir (bilgisayarın panelindeki kanal).</li>
+      <li>Ses: mikrofona bas ya da klavyedeki mikrofonla söyle.</li>
+      <li>Tarayıcı menüsünden <b>Ana ekrana ekle</b> de, uygulama gibi açılsın.</li>
+    </ol>
+    <div class="row2"><button class="ghost" id="logout">Bu telefondan çıkış yap</button></div>
+  </section>
+
+
+  <footer>
+    Fiyatlar Yahoo Finance'ten (kripto anlık Binance'ten) gelir; hisseler ~15 dk gecikmeli olabilir.<br>
+    Her alarm bir kez çalar. Yalnızca bildirim aracıdır; yatırım tavsiyesi değildir.
+  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="komut.js"></script>
+  <script src="app.js"></script>
+  <script src="backend-github.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
