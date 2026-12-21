@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Söz">
+  <title>Söz Stüdyosu</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon192.png">
+  <link rel="icon" href="icons/icon192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <input id="trackName" class="track-name" type="text" placeholder="Parça adı" autocomplete="off" spellcheck="false">
+    <span id="saveState" class="save-state" aria-live="polite"></span>
+  </header>
+
+  <main id="sections" class="sections"></main>
+
+  <p id="emptyHint" class="empty-hint" hidden>Henüz bölüm yok. Alttaki <b>+ Bölüm</b> ile başla.</p>
+
+  <nav class="bottombar">
+    <div id="addMenu" class="add-menu" hidden>
+      <button data-type="Intro">Intro</button>
+      <button data-type="Hook">Hook</button>
+      <button data-type="Verse">Verse</button>
+      <button data-type="Bridge">Bridge</button>
+      <button data-type="Outro">Outro</button>
+    </div>
+    <button id="addBtn" class="add-btn">+ Bölüm</button>
+  </nav>
+
+  <template id="sectionTpl">
+    <section class="section">
+      <div class="section-head">
+        <button class="drag-handle" aria-label="Sürükle">⠿</button>
+        <select class="section-type">
+          <option>Intro</option><option>Hook</option><option>Verse</option><option>Bridge</option><option>Outro</option>
+        </select>
+        <span class="section-stats"></span>
+        <button class="section-del" aria-label="Bölümü sil">✕</button>
+      </div>
+      <div class="lyric-box">
+        <div class="backdrop" aria-hidden="true"></div>
+        <textarea class="lyrics" rows="2" placeholder="Satırları yaz…" spellcheck="false" autocapitalize="sentences" autocomplete="off"></textarea>
+      </div>
+    </section>
+  </template>
+
+  <script src="js/db.js"></script>
+  <script src="js/syllable.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

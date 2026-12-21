@@ -1,0 +1,16 @@
+{
+  "name": "Söz Stüdyosu",
+  "short_name": "Söz",
+  "description": "Rave, drill ve hook rap için söz yazma stüdyosu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b12",
+  "theme_color": "#0d0b12",
+  "lang": "tr",
+  "icons": [
+    { "src": "icons/icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
