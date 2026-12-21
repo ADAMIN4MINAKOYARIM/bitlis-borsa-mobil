@@ -15,25 +15,61 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="topbar">
-    <input id="trackName" class="track-name" type="text" placeholder="Parça adı" autocomplete="off" spellcheck="false">
-    <span id="saveState" class="save-state" aria-live="polite"></span>
-  </header>
-
-  <main id="sections" class="sections"></main>
-
-  <p id="emptyHint" class="empty-hint" hidden>Henüz bölüm yok. Alttaki <b>+ Bölüm</b> ile başla.</p>
-
-  <nav class="bottombar">
-    <div id="addMenu" class="add-menu" hidden>
-      <button data-type="Intro">Intro</button>
-      <button data-type="Hook">Hook</button>
-      <button data-type="Verse">Verse</button>
-      <button data-type="Bridge">Bridge</button>
-      <button data-type="Outro">Outro</button>
+  <!-- PARÇA LİSTESİ -->
+  <div id="listView" class="view">
+    <header class="topbar">
+      <h1 class="app-title">Söz Stüdyosu</h1>
+      <button id="menuBtn" class="icon-btn" aria-label="Menü">⋯</button>
+    </header>
+    <div id="backupMenu" class="sheet-menu" hidden>
+      <button id="exportBtn">Yedeği indir (JSON)</button>
+      <label class="file-btn">Yedekten geri yükle<input id="importInput" type="file" accept="application/json,.json" hidden></label>
     </div>
-    <button id="addBtn" class="add-btn">+ Bölüm</button>
-  </nav>
+    <div class="filters" id="stageFilter"></div>
+    <main id="trackList" class="track-list"></main>
+    <p id="listEmpty" class="empty-hint" hidden>Bu aşamada parça yok.</p>
+    <nav class="bottombar">
+      <button id="newTrackBtn" class="add-btn">+ Yeni parça</button>
+    </nav>
+  </div>
+
+  <!-- EDİTÖR -->
+  <div id="editorView" class="view" hidden>
+    <header class="topbar">
+      <button id="backBtn" class="icon-btn" aria-label="Geri">‹</button>
+      <input id="trackName" class="track-name" type="text" placeholder="Parça adı" autocomplete="off" spellcheck="false">
+      <span id="saveState" class="save-state" aria-live="polite"></span>
+      <button id="trackMenuBtn" class="icon-btn" aria-label="Parça ayarları">⋯</button>
+    </header>
+    <div id="trackMeta" class="track-meta">
+      <label>Tür
+        <select id="genreSel"><option value="drill">Drill</option><option value="rave">Rave</option><option value="hookrap">Hook rap</option></select>
+      </label>
+      <label>BPM
+        <input id="bpmInput" type="number" inputmode="numeric" min="40" max="250">
+      </label>
+      <label>Aşama
+        <select id="stageSel"></select>
+      </label>
+    </div>
+    <div id="trackMenu" class="sheet-menu" hidden>
+      <button id="deleteTrackBtn" class="danger">Parçayı sil</button>
+    </div>
+
+    <main id="sections" class="sections"></main>
+    <p id="emptyHint" class="empty-hint" hidden>Henüz bölüm yok. Alttaki <b>+ Bölüm</b> ile başla.</p>
+
+    <nav class="bottombar">
+      <div id="addMenu" class="add-menu" hidden>
+        <button data-type="Intro">Intro</button>
+        <button data-type="Hook">Hook</button>
+        <button data-type="Verse">Verse</button>
+        <button data-type="Bridge">Bridge</button>
+        <button data-type="Outro">Outro</button>
+      </div>
+      <button id="addBtn" class="add-btn">+ Bölüm</button>
+    </nav>
+  </div>
 
   <template id="sectionTpl">
     <section class="section">
@@ -55,6 +91,7 @@
   <script src="js/db.js"></script>
   <script src="js/syllable.js"></script>
   <script src="js/editor.js"></script>
+  <script src="js/tracks.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

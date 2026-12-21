@@ -112,3 +112,65 @@ button { cursor: pointer; }
   background: var(--panel2); font-size: 14px; font-weight: 600;
 }
 .add-menu button:active { border-color: var(--accent); }
+
+/* ---------- 2. aşama: liste, filtre, parça bilgileri ---------- */
+[hidden] { display: none !important; }
+.app-title { flex: 1; margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.icon-btn {
+  flex: none; width: 42px; height: 42px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--text); font-size: 26px; line-height: 1;
+}
+.icon-btn:active { background: var(--line); }
+
+.sheet-menu {
+  margin: 8px 10px 0; padding: 6px; display: flex; flex-direction: column; gap: 4px;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 14px;
+}
+.sheet-menu button, .file-btn {
+  display: block; text-align: left; padding: 14px 12px; border: 0; border-radius: 10px;
+  background: transparent; font-size: 16px;
+}
+.sheet-menu button:active, .file-btn:active { background: var(--line); }
+.sheet-menu .danger { color: var(--hot); }
+
+.filters {
+  display: flex; gap: 6px; overflow-x: auto; padding: 12px 10px 4px;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 12px; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--panel); font-size: 14px; font-weight: 600; color: var(--muted);
+}
+.chip span { font-size: 12px; opacity: .7; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #120d1a; }
+
+.track-list { padding: 8px 10px; display: flex; flex-direction: column; gap: 10px; }
+.track-card {
+  text-align: left; width: 100%; padding: 14px 14px 0; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line); overflow: hidden;
+}
+.track-card:active { border-color: var(--accent); }
+.tc-top { display: flex; align-items: center; gap: 8px; }
+.tc-name { flex: 1; font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-genre { flex: none; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; }
+.g-drill { background: rgba(179,136,255,.18); color: var(--accent); }
+.g-rave { background: rgba(0,229,255,.15); color: #4fe3ff; }
+.g-hookrap { background: rgba(255,61,127,.15); color: var(--hot); }
+.tc-preview { margin-top: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-bottom { display: flex; justify-content: space-between; margin: 10px 0; font-size: 13px; color: var(--muted); }
+.tc-stage { color: var(--text); font-weight: 600; }
+.tc-progress { height: 3px; margin: 0 -14px; background: var(--line); }
+.tc-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--hot)); }
+
+.track-meta {
+  display: grid; grid-template-columns: 1.2fr .8fr 1.2fr; gap: 8px; padding: 10px 10px 0;
+}
+.track-meta label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.track-meta select, .track-meta input {
+  height: 42px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel); font-size: 16px; text-transform: none; letter-spacing: 0; width: 100%;
+  appearance: none; -webkit-appearance: none;
+}
+.topbar .track-name { font-size: 18px; }

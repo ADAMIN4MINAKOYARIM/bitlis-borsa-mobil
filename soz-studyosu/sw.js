@@ -1,10 +1,10 @@
 // Çevrimdışı çalışma: uygulama dosyalarını önbellekte tutar.
 // Yeni sürüm çıkınca VERSION'ı artır, eski önbellek silinir.
-const VERSION = "soz-v1";
+const VERSION = "soz-v2";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "css/app.css",
-  "js/db.js", "js/syllable.js", "js/editor.js", "js/app.js",
+  "js/db.js", "js/syllable.js", "js/editor.js", "js/tracks.js", "js/app.js",
   "icons/icon192.png", "icons/icon512.png",
 ];
 
