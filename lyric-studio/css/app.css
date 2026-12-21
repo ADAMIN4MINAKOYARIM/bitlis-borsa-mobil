@@ -269,5 +269,5 @@ body.kb .bottombar { padding-bottom: 8px; }
 .fp-seg button.on { background: var(--line); color: var(--text); }
 
 /* Ana ekran afişi */
-.hero { margin: 10px 10px 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-.hero img { display: block; width: 100%; height: auto; }
+.hero { margin: 10px 10px 0; display: flex; justify-content: center; }
+.hero img { display: block; height: 220px; width: auto; max-width: 100%; object-fit: contain; border-radius: 14px; border: 1px solid var(--line); }
