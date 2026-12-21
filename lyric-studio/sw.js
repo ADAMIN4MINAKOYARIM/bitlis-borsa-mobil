@@ -1,13 +1,13 @@
 // Çevrimdışı çalışma: uygulama dosyalarını önbellekte tutar.
 // Yeni sürüm çıkınca VERSION'ı artır, eski önbellek silinir.
-const VERSION = "soz-v3";
+const VERSION = "soz-v4";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "css/app.css",
   "js/db.js", "js/syllable.js", "js/rhyme.js", "js/localrhymes.js", "js/editor.js",
   "js/tracks.js", "js/player.js", "js/finder.js", "js/app.js",
   "data/kelimeler.txt",
-  "icons/icon192.png", "icons/icon512.png",
+  "icons/icon180.png", "icons/icon192.png", "icons/icon512.png",
 ];
 
 self.addEventListener("install", (e) => {
