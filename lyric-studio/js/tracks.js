@@ -65,14 +65,14 @@ const Tracks = (() => {
   // Yedek: tüm parçalar tek JSON dosyası
   async function exportAll() {
     const tracks = await DB.all("tracks");
-    const data = { app: "soz-studyosu", version: 1, exportedAt: new Date().toISOString(), tracks };
+    const data = { app: "lyric-studio", version: 1, exportedAt: new Date().toISOString(), tracks };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const d = new Date();
-    const name = `soz-yedek-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`;
+    const name = `lyric-studio-yedek-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`;
     const file = new File([blob], name, { type: "application/json" });
     // iPhone'da paylaş menüsü (Dosyalar'a kaydet) daha kullanışlı
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Söz Stüdyosu yedeği" }); return; }
+      try { await navigator.share({ files: [file], title: "Lyric Studio yedeği" }); return; }
       catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a");

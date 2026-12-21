@@ -1,6 +1,6 @@
 {
-  "name": "Söz Stüdyosu",
-  "short_name": "Söz",
+  "name": "Lyric Studio",
+  "short_name": "Lyric Studio",
   "description": "Rave, drill ve hook rap için söz yazma stüdyosu",
   "start_url": "./",
   "scope": "./",

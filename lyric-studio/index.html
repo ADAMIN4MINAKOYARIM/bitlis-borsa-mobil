@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Söz">
-  <title>Söz Stüdyosu</title>
+  <meta name="apple-mobile-web-app-title" content="Lyric Studio">
+  <title>Lyric Studio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon192.png">
   <link rel="icon" href="icons/icon192.png">
@@ -18,12 +18,13 @@
   <!-- PARÇA LİSTESİ -->
   <div id="listView" class="view">
     <header class="topbar">
-      <h1 class="app-title">Söz Stüdyosu</h1>
+      <h1 class="app-title">Lyric Studio</h1>
       <button id="menuBtn" class="icon-btn" aria-label="Menü">⋯</button>
     </header>
     <div id="backupMenu" class="sheet-menu" hidden>
       <button id="exportBtn">Yedeği indir (JSON)</button>
       <label class="file-btn">Yedekten geri yükle<input id="importInput" type="file" accept="application/json,.json" hidden></label>
+      <button id="aiSettingsBtn">AI ayarı (Worker adresi)</button>
     </div>
     <div class="filters" id="stageFilter"></div>
     <main id="trackList" class="track-list"></main>
@@ -41,6 +42,11 @@
       <span id="saveState" class="save-state" aria-live="polite"></span>
       <button id="trackMenuBtn" class="icon-btn" aria-label="Parça ayarları">⋯</button>
     </header>
+    <div id="trackMenu" class="sheet-menu" hidden>
+      <label class="file-btn">Beat yükle / değiştir (mp3, wav)<input id="beatInput" type="file" accept="audio/*,.mp3,.wav,.m4a" hidden></label>
+      <button id="removeBeatBtn">Beat'i kaldır</button>
+      <button id="deleteTrackBtn" class="danger">Parçayı sil</button>
+    </div>
     <div id="trackMeta" class="track-meta">
       <label>Tür
         <select id="genreSel"><option value="drill">Drill</option><option value="rave">Rave</option><option value="hookrap">Hook rap</option></select>
@@ -52,23 +58,63 @@
         <select id="stageSel"></select>
       </label>
     </div>
-    <div id="trackMenu" class="sheet-menu" hidden>
-      <button id="deleteTrackBtn" class="danger">Parçayı sil</button>
+    <div class="meta-row">
+      <span id="totals"></span>
+      <button id="rhymeToggle" class="toggle">Kafiye renkleri</button>
     </div>
 
     <main id="sections" class="sections"></main>
     <p id="emptyHint" class="empty-hint" hidden>Henüz bölüm yok. Alttaki <b>+ Bölüm</b> ile başla.</p>
 
-    <nav class="bottombar">
-      <div id="addMenu" class="add-menu" hidden>
-        <button data-type="Intro">Intro</button>
-        <button data-type="Hook">Hook</button>
-        <button data-type="Verse">Verse</button>
-        <button data-type="Bridge">Bridge</button>
-        <button data-type="Outro">Outro</button>
+    <nav id="editorBar" class="bottombar">
+      <!-- Satır araçları: imleç bir satırdayken görünür -->
+      <div id="lineTools" class="line-tools" hidden>
+        <button id="ltWord" class="lt-word" title="Kafiye bul">🔍 <span></span></button>
+        <div class="lt-bars"><button id="ltBarMinus" aria-label="Bar azalt">−</button><span id="ltBars">1 bar</span><button id="ltBarPlus" aria-label="Bar artır">+</button></div>
+        <button id="ltMark" class="lt-btn" title="Beat'in şu anki saniyesini bu satıra kaydet">⏱</button>
+        <button id="ltJump" class="lt-btn" hidden></button>
       </div>
-      <button id="addBtn" class="add-btn">+ Bölüm</button>
+      <!-- Mini oynatıcı -->
+      <div id="player" class="player" hidden>
+        <button class="pl-play" aria-label="Oynat">▶</button>
+        <div class="pl-track">
+          <input class="pl-seek" type="range" min="0" max="1000" value="0" aria-label="Konum">
+          <i class="pl-range" hidden></i>
+        </div>
+        <span class="pl-time">0:00 / 0:00</span>
+        <button class="pl-a">A</button><button class="pl-b">B</button>
+        <button class="pl-loop">⟲ Loop</button>
+      </div>
+      <div class="bar-actions">
+        <label id="beatQuick" class="mini-btn">♪ Beat yükle<input id="beatInput2" type="file" accept="audio/*,.mp3,.wav,.m4a" hidden></label>
+        <div id="addMenu" class="add-menu" hidden>
+          <button data-type="Intro">Intro</button>
+          <button data-type="Hook">Hook</button>
+          <button data-type="Verse">Verse</button>
+          <button data-type="Bridge">Bridge</button>
+          <button data-type="Outro">Outro</button>
+        </div>
+        <button id="addBtn" class="add-btn small">+ Bölüm</button>
+      </div>
     </nav>
+  </div>
+
+  <!-- KAFİYE PANELİ -->
+  <div id="finder" class="finder" hidden>
+    <div class="fp-backdrop"></div>
+    <div class="fp-sheet">
+      <div class="fp-head">
+        <span class="fp-title">Kafiye: <b class="fp-word"></b></span>
+        <button class="fp-close icon-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="fp-tabs">
+        <button data-tab="local">Yerel</button>
+        <button data-tab="az">AZRhymes</button>
+        <button data-tab="en">English</button>
+        <button data-tab="ai">AI ✦</button>
+      </div>
+      <div class="fp-body"></div>
+    </div>
   </div>
 
   <template id="sectionTpl">
@@ -90,8 +136,12 @@
 
   <script src="js/db.js"></script>
   <script src="js/syllable.js"></script>
+  <script src="js/rhyme.js"></script>
+  <script src="js/localrhymes.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/tracks.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/finder.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
